@@ -21,5 +21,4 @@ return {
    ['commit_editmsg'] = { icon = textIcon, name = 'Commit', color = textColor },
    ['.editorconfig'] = { icon = textIcon, name = 'Editorconfig', color = textColor },
    ['favicon.ico'] = { icon = textIcon, name = 'Favicon', color = textColor },
-   ['README.md'] = { icon = textIcon, name = 'Readme', color = textColor },
 }

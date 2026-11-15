@@ -86,7 +86,7 @@ files = [
 	{ name = "Procfile", text = "", fg = "#9399b2" },
 	{ name = "procfile", text = "", fg = "#9399b2" },
 	{ name = "Rakefile", text = "", fg = "#f38ba8" },
-	{ name = "README.md", text = "", fg = "#9399b2" },
+	{ name = "README.md", text = "", fg = "#9399b2" },
 	{ name = "svelte.config.js", text = "", fg = "#fab387" },
 	{ name = "tailwind.config.ts", text = "", fg = "#89b4fa" },
 	{ name = "tmux.conf", text = "", fg = "#a6e3a1" },
