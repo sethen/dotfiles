@@ -10,6 +10,13 @@
 # read off the tab's first window.
 set -eu
 
+# kitty runs this with its own environment, not a login shell's. On macOS a
+# kitty started from the Dock or Finder gets launchd's bare PATH
+# (/usr/bin:/bin:...), so fzf (a mise tool) is not found and the overlay closes
+# before drawing anything. Add the tool locations here rather than relying on
+# whatever started kitty
+PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 sel=$(
   kitty @ ls | jq -r '
     .[] | .tabs[] |
