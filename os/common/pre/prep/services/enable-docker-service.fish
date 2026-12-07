@@ -3,9 +3,11 @@
 function enable-docker-service
     running-message enable-docker-service
 
-    # macOS runs the engine inside Docker Desktop, so there is no system unit
+    # macOS has no dockerd; the engine runs in a colima vm, kept up by a
+    # launch agent, the launchd counterpart of the systemd unit below
     if test "$SYSTEM_OS" = "darwin"
-        success-message "docker Desktop for macOS manages its own engine"
+        symlink-colima-template
+        enable-colima-launch-agent
 
         return
     end

@@ -55,12 +55,10 @@ function run-common-pre
     symlink-starship-config-directory
     symlink-kitty-config-files
     symlink-yazi-config-directory
-    symlink-btop-config-directory
+    symlink-btop-config
     symlink-herdr-config
     #-> permissions
     add-user-to-docker-group
-    #-> services
-    enable-docker-service
 
     # install
     #-> mise (remaining tools)
@@ -78,7 +76,11 @@ function run-common-pre
     end
     mise env fish | source
     verify-mise-tools
+    #-> docker
+    # after mise install: on macOS the engine is colima, a mise tool
+    enable-docker-service
     symlink-docker-compose-plugin
+    symlink-docker-buildx-plugin
     #-> herdr
     install-herdr-integrations
     #-> go

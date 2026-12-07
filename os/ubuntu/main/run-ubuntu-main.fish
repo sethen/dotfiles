@@ -24,7 +24,6 @@ function run-ubuntu-main
     install-kitty
     #-> flatpak
     install-flatpak
-    install-zen
     #-> git
     clone-white-sur-icon-theme-repo
     #-> snap

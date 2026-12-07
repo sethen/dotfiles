@@ -20,6 +20,16 @@ fish_add_path -m $HOME/.local/bin
 test -x /opt/homebrew/bin/brew; and fish_add_path -m /opt/homebrew/bin
 test -x /usr/local/bin/brew; and fish_add_path -m /usr/local/bin
 
+# keg-only database clients (install-libpq, install-mysql-client): brew does
+# not link these onto PATH because macOS ships conflicting names
+if type -q brew
+    set -l brew_prefix (path dirname (path dirname (command -v brew)))
+
+    for keg in libpq mysql-client
+        test -d $brew_prefix/opt/$keg/bin; and fish_add_path -m $brew_prefix/opt/$keg/bin
+    end
+end
+
 if type -q mise
     mise activate fish | source
 end

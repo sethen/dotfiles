@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  starts colima (the docker engine) at login: the macOS `systemctl enable docker`.
+  runs through sh because launchd expands neither $HOME nor ~ and starts agents
+  with a bare PATH. KeepAlive only on failure, so `colima stop` stays stopped.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dotfiles.colima</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>-c</string>
+        <string>PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"; exec colima start --foreground --activate &gt;&gt;"$HOME/Library/Logs/colima.log" 2&gt;&amp;1</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+</dict>
+</plist>

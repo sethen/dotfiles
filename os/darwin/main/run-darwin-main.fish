@@ -7,13 +7,28 @@ function run-darwin-main
     #-> homebrew
     install-homebrew
     #-> brew
-    install-brave-browser
-    install-font-jetbrains-mono
+    install-btop
+    install-ffmpeg
     install-fortune
     install-git
     install-gnupg
+    install-libpq
+    install-mysql-client
     install-nginx
+    #-> brew cask
+    install-brave-browser
+    install-discord
+    install-font-jetbrains-mono
+    install-kitty
     install-spotify
     install-virtualbox
-    install-kitty
+    install-visual-studio-code
+    install-vlc
+    install-zoom
+
+    ## prep
+    #-> launchd
+    set-launchd-developer-directory
+    #-> defaults
+    set-macos-defaults
 end

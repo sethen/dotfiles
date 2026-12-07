@@ -4,7 +4,8 @@ function add-user-to-docker-group
     running-message add-user-to-docker-group
 
     if test "$SYSTEM_OS" = "darwin"
-        success-message "docker Desktop for macOS does not require docker group"
+        # colima serves the engine on a socket in ~/.colima owned by $USER
+        success-message "colima runs docker as $USER, no docker group needed"
     else
         if not getent group docker >/dev/null
             sudo groupadd docker

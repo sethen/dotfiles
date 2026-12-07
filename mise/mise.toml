@@ -1,11 +1,13 @@
 [tools]
-btop = "latest"
+btop = { version = "latest", os = ["linux"] }
 bun = "latest"
 clojure = "latest"
 cmake = "latest"
+colima = { version = "latest", os = ["macos"] }
 crush = "latest"
 docker-cli = "latest"
 docker-compose = "latest"
+"aqua:docker/buildx" = "latest"
 dotnet = "latest"
 erlang = "latest"
 fd = "latest"
@@ -20,6 +22,7 @@ kubectl = "latest"
 lazydocker = "latest"
 lazygit = "latest"
 lazyssh = "latest"
+lima = { version = "latest", os = ["macos"] }
 neovim = "latest"
 node = "lts"
 pnpm = "latest"

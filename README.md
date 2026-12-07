@@ -139,6 +139,7 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 | Tool | Description |
 |------|-------------|
 | cmake | Cross-platform build system |
+| colima | Docker engine in a lightweight VM (macOS only) |
 | tree-sitter | Incremental parser toolkit |
 
 **Containers & infrastructure**
@@ -169,10 +170,11 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 
 | Tool | Description |
 |------|-------------|
-| btop | TUI for system resources |
+| btop | TUI for system resources (Linux only; macOS gets it from Homebrew, aqua ships no macOS build) |
 | lazygit | TUI for Git |
 | lazydocker | TUI for Docker |
 | lazyssh | SSH manager |
+| lima | VM manager colima runs on (macOS only) |
 | crush | AI coding agent |
 | opencode | AI coding assistant |
 | claude | Anthropic's official CLI for Claude (registry alias of `claude-code`; declare only one of the two) |
@@ -189,7 +191,13 @@ Cross-platform apps appear in more than one table on purpose: each OS installs t
 
 | CLI (`brew`) | GUI (`brew --cask`) |
 |--------------|---------------------|
-| fortune, git, gnupg, nginx | brave-browser, kitty, font-jetbrains-mono, spotify, virtualbox |
+| btop, ffmpeg, fortune, git, gnupg, libpq, mysql-client, nginx | brave-browser, discord, font-jetbrains-mono, kitty, spotify, virtualbox, visual-studio-code, vlc, zoom |
+
+> `libpq` and `mysql-client` are keg-only (client tools, no server), so `config.fish` adds their `bin` directories to `PATH`. On Linux the postgres server is installed too; on macOS run it in Docker.
+
+> Docker on macOS is colima, not Docker Desktop. mise installs `colima`, `lima`, `docker-cli` and `docker-compose`. `enable-docker-service` (the systemd step on Linux) links `colima/default.yaml` to `~/.colima/_templates/default.yaml`, which sizes a new VM (4 CPU, 8 GB, vz), and loads the `dotfiles.colima` launch agent, which starts colima at login. `symlink-docker-compose-plugin` links compose into `~/.docker/cli-plugins` the same as on Linux.
+
+> `run-darwin-main` also loads the `dotfiles.developer-directory` launch agent, which hands `$DEVELOPER_DIRECTORY` to GUI apps so kitty session files can expand it, and runs `set-macos-defaults` (dark mode, fast key repeat, Dock autohide, Finder showing hidden files and extensions, screenshots in `~/Pictures/Screenshots`). Key repeat changes need a logout.
 
 **CachyOS (pacman / yay)**
 
@@ -211,7 +219,7 @@ brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpi
 |--------|----------|
 | apt | brave-browser, vlc, virtualbox, postgresql, nginx, gparted, gpick, font-manager, fonts-jetbrains-mono, autoconf, bison, build-essential, ca-certificates, gnupg, gnome-tweaks, lsb-release, mdadm, ncurses, fortune-mod |
 | snap | discord, spotify |
-| flatpak | zen-browser, flatpak |
+| flatpak | flatpak |
 | custom | kitty (upstream installer), White Sur icon theme (git) |
 
 > The GitHub CLI (`gh`) is installed through mise, not a system package manager, so it is the same version on every platform.
@@ -321,7 +329,8 @@ Config lives in this repo and is symlinked into place, so edits here are live ev
 | `kitty/sessions/` | `~/.config/kitty/sessions/` | all |
 | `kitty/os/{linux,darwin}.conf` | `~/.config/kitty/os-local.conf` | all |
 | `yazi/` | `~/.config/yazi/` | all |
-| `btop/` | `~/.config/btop/` | all |
+| `btop/` | `~/.config/btop/` (per file) | all |
+| `colima/default.yaml` | `~/.colima/_templates/default.yaml` | macOS |
 | `opencode/opencode.json` | `~/.config/opencode/opencode.json` | all |
 | `opencode/cli.json` | `~/.config/opencode/cli.json` | all |
 | `opencode/themes/` | `~/.config/opencode/themes/` | all |

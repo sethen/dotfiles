@@ -3,14 +3,6 @@
 function symlink-docker-compose-plugin
     running-message symlink-docker-compose-plugin
 
-    # macOS gets compose from Docker Desktop, which links its own plugins into
-    # ~/.docker/cli-plugins
-    if test "$SYSTEM_OS" = "darwin"
-        success-message "docker Desktop for macOS manages its own compose plugin"
-
-        return
-    end
-
     # `docker compose` is a cli plugin, and the docker cli only looks for plugins
     # in ~/.docker/cli-plugins and the system plugin directories, never on PATH.
     # mise's docker-compose is on PATH as `docker-compose`, so without this link
