@@ -9,7 +9,7 @@ function running-message
 
     set message $argv
 
-    set_color blue --bold
+    set_color blue --bold >&2
     echo "  $message" >&2
-    set_color normal
+    set_color normal >&2
 end

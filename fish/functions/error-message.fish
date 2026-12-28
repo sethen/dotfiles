@@ -9,7 +9,7 @@ function error-message
 
     set message $argv
 
-    set_color red --bold
+    set_color red --bold >&2
     echo "  $message" >&2
-    set_color normal
+    set_color normal >&2
 end

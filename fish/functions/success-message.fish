@@ -9,7 +9,7 @@ function success-message
 
     set message $argv
 
-    set_color green --bold
+    set_color green --bold >&2
     echo "  $message" >&2
-    set_color normal
+    set_color normal >&2
 end

@@ -21,6 +21,7 @@ function run-ubuntu-main
     install-virtualbox
     install-vlc
     #-> curl
+    install-jetbrains-mono-nerd-font
     install-kitty
     #-> flatpak
     install-flatpak

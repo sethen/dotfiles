@@ -23,7 +23,31 @@ function make-symlink
         return
     end
 
-    delete-if-exists $dest
+    if test -L $dest
+        # a link holds nothing of its own, so it can just go
+        if not rm $dest
+            error-message "failed to remove old link $dest"
+            return 1
+        end
+    else if test -e $dest
+        # a parent directory that is itself a link into the repo makes dest the
+        # very file it should link to, and moving that would take it out of git
+        if test (path resolve $dest) = (path resolve $src)
+            error-message "make-symlink: $dest is already $src, through a linked parent directory"
+            return 1
+        end
+
+        # a real file or directory was here before the dotfiles were. move it aside
+        # rather than deleting it: on a first run it is the only copy
+        set -l backup $dest.backup-(date +%Y%m%d-%H%M%S)
+
+        if test -e $backup; or not mv $dest $backup
+            error-message "failed to back up $dest, leaving it alone"
+            return 1
+        end
+
+        information-message "moved existing $dest to $backup"
+    end
 
     if not ln -sfnv $src $dest
         error-message "failed to symlink $src -> $dest"

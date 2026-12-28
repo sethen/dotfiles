@@ -7,5 +7,5 @@ function configure-user
     test -f $DOTFILES_DIRECTORY/user.fish; and source $DOTFILES_DIRECTORY/user.fish
 
     configure-developer-directory
-    configure-git-identity
+    and configure-git-identity
 end

@@ -15,7 +15,7 @@ This repository contains personal dotfiles for setting up a development environm
 - **`kitty/`** - Terminal emulator configuration. kitty only draws; every window opens into herdr
 - **`herdr/`** - The multiplexer: `config.toml` (sidebar, inbox, keys, session resume) and `projects/*.json`, the per-project layouts `herdr-project` builds
 - **`yazi/`** - Terminal file manager configuration
-- **`hypr/`** - Hyprland (Wayland compositor) overrides, in Lua (CachyOS); currently only the monitor config
+- **`hypr/`** - Hyprland (Wayland compositor) overrides, in Lua (CachyOS): monitors, workspaces, decorations, default apps and added keybinds
 - **`opencode/`** - opencode AI assistant configuration and themes
 
 ## Build/Test/Validation Commands
@@ -185,6 +185,6 @@ The repository relies on these core tools:
 - `starship` for shell prompt
 - `git` for version control
 - `gum` for interactive CLI elements
-- `kitty` terminal emulator (system package, not mise, because it is a GUI app with a desktop entry; see `os/cachyos/main/install/pacman/install-kitty.fish`)
+- `kitty` terminal emulator (system package, not mise, because it is a GUI app with a desktop entry; CachyOS ships it, and `install-kitty` covers macOS and Ubuntu)
 
 Ensure all dependencies are installed before testing changes to the dotfiles setup.

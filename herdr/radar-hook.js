@@ -138,6 +138,8 @@ function arrange(spaces, parents) {
     const repo = parent.worktree?.is_linked_worktree ? parent.worktree.repo_key : null;
     const main = repo && spaces.find(({ worktree }) => worktree?.repo_key === repo && !worktree.is_linked_worktree);
     const anchor = main || parent;
+    // the same one level: a nested anchor draws no children, and would lose this one
+    if (parents.has(anchor.label)) continue;
 
     children.set(anchor, [...(children.get(anchor) ?? []), space]);
     nested.add(space);

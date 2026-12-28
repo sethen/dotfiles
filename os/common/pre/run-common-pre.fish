@@ -36,7 +36,12 @@ function run-common-pre
     end
 
     # user — prompt for anything not yet configured before the steps below need it
-    configure-user
+    # exit, the same as cancelling a prompt: without a developer directory the
+    # steps after this would build paths from an empty value
+    if not configure-user
+        error-message "setup needs these values, stopping; fix the error above and rerun"
+        exit 1
+    end
 
     # prep
     #-> files

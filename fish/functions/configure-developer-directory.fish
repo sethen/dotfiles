@@ -6,6 +6,14 @@ function configure-developer-directory
         return
     end
 
-    set -gx DEVELOPER_DIRECTORY (prompt-value "developer directory (where your code lives)" $HOME/Developer)
+    # nothing is saved unless there was an answer: a saved value is never asked for
+    # again
+    set -l directory (prompt-value "developer directory (where your code lives)" $HOME/Developer)
+    or return 1
+
+    # saved in quotes, where a ~ would stay a ~
+    set directory (string replace -r '^~(?=/|$)' $HOME -- $directory)
+
+    set -gx DEVELOPER_DIRECTORY $directory
     persist-user-value DEVELOPER_DIRECTORY $DEVELOPER_DIRECTORY
 end

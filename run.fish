@@ -24,7 +24,9 @@ switch "$OS_RELEASE_ID $UNAME"
 end
 
 # set global dotfiles paths
-set -gx DOTFILES_DIRECTORY (pwd)
+# where this file is, not where it was run from. -s keeps a symlinked developer
+# directory as it was typed
+set -gx DOTFILES_DIRECTORY (path dirname (builtin realpath -s (status filename)))
 set -gx DOTFILES_OS_DISTRO_DIRECTORY $DOTFILES_DIRECTORY/os/$SYSTEM_OS
 set -gx DOTFILES_OS_COMMON_DIRECTORY $DOTFILES_DIRECTORY/os/common
 
@@ -63,6 +65,17 @@ for dir in $OS_PATHS
             set -gp fish_function_path $dir
         end
     end
+end
+
+# `fish run.fish install-kitty` runs that one function and nothing else
+if test (count $argv) -gt 0
+    if not functions -q $argv[1]
+        error-message "run.fish: no function named $argv[1]"
+        exit 1
+    end
+
+    $argv
+    exit $status
 end
 
 run-$SYSTEM_OS-pre

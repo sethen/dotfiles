@@ -9,7 +9,7 @@ function information-message
 
     set message $argv
 
-    set_color yellow --bold
+    set_color yellow --bold >&2
     echo "  $message" >&2
-    set_color normal
+    set_color normal >&2
 end

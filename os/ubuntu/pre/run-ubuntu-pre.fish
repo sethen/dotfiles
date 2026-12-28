@@ -23,6 +23,7 @@ function run-ubuntu-pre
     install-build-essential
     install-ca-certificates
     install-curl
+    install-docker
     install-git
     install-gnupg
     install-ncurses

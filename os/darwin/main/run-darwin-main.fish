@@ -19,6 +19,7 @@ function run-darwin-main
     install-brave-browser
     install-discord
     install-font-jetbrains-mono
+    install-font-jetbrains-mono-nerd-font
     install-kitty
     install-spotify
     install-virtualbox

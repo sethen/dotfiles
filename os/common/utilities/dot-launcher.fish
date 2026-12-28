@@ -32,9 +32,10 @@ function dot-launcher
 
     # strip comments first: a function that merely mentions $argv in a comment
     # would otherwise prompt for arguments it never reads
-    if functions $SELECTED | string replace -r '#.*' '' | grep -qw '\$argv'
+    # --argument names them instead of using $argv
+    if functions $SELECTED | string replace -r '#.*' '' | grep -qE '\$argv|--argument'
         set -l ARGS (gum input --header "arguments for $SELECTED")
-        $SELECTED (string split ' ' -- $ARGS)
+        $SELECTED (string split -n ' ' -- $ARGS)
     else
         $SELECTED
     end

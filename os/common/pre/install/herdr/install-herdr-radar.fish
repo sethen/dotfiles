@@ -31,8 +31,19 @@ function install-herdr-radar
 
     set -l config $config_directory/config.toml
 
-    if not test -f $config; or not string match -qr '^\s*render_hook\s*=' <$config
-        create-directory-if-not-exists $config_directory
-        printf 'render_hook = "%s"\n' $DOTFILES_DIRECTORY/herdr/radar-hook.js >>$config
+    set -l hook "render_hook = \"$DOTFILES_DIRECTORY/herdr/radar-hook.js\""
+    set -l lines
+    test -f $config; and set lines (cat $config)
+
+    if contains -- $hook $lines
+        success-message "herdr-radar render_hook already set"
+
+        return
     end
+
+    # drop one that points at an older copy of the repo, and put ours first: below a
+    # [table] it would belong to that table
+    create-directory-if-not-exists $config_directory
+    printf '%s\n' $hook (string match -rv '^\s*render_hook\s*=' -- $lines) >$config
+    information-message "herdr-radar render_hook set to $DOTFILES_DIRECTORY/herdr/radar-hook.js"
 end

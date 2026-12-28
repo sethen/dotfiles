@@ -25,8 +25,8 @@ These are my personal dotfiles. They take a bare machine and turn it into a full
 ## Highlights
 
 - **One installer, three operating systems.** A single `fish run.fish` detects macOS, CachyOS (Arch/Hyprland), or Ubuntu and runs the matching scripts. Shared steps live in `os/common`; platform-specific steps live under `os/darwin`, `os/cachyos`, and `os/ubuntu`.
-- **Phase-based and idempotent.** Setup runs in `pre`, `main`, and `post` phases. Re-running is safe: symlinks use `ln -sfv`, and installers check before reinstalling.
-- **One toolchain manager.** Almost every CLI tool and language runtime is pinned in `mise/mise.toml` and installed by [mise](https://mise.jdx.dev), so the same versions land on every machine.
+- **Phase-based and idempotent.** Setup runs in `pre`, `main`, and `post` phases. Re-running is safe: a correct symlink is left alone, a real file or directory in the way is moved to `<name>.backup-<timestamp>` first, and installers check before reinstalling.
+- **One toolchain manager.** Almost every CLI tool and language runtime is listed in `mise/mise.toml` and installed by [mise](https://mise.jdx.dev), so every machine gets the same set. Most are `latest`, so versions depend on when a machine last ran with `--update`.
 - **Catppuccin Mocha everywhere.** Kitty, Starship, Neovim, Yazi, and Opencode all share the same palette.
 - **A custom Nerd Font.** `SethensSuperCode.ttf` carries the icon glyphs used across the terminal, prompt, and editor.
 - **Interactive or hands-off.** Run the whole thing automatically, or use `--launcher` to pick individual steps from a filterable menu.
@@ -193,7 +193,7 @@ Cross-platform apps appear in more than one table on purpose: each OS installs t
 
 | CLI (`brew`) | GUI (`brew --cask`) |
 |--------------|---------------------|
-| btop, ffmpeg, fortune, git, gnupg, libpq, mysql-client, nginx | brave-browser, discord, font-jetbrains-mono, kitty, spotify, virtualbox, visual-studio-code, vlc, zoom |
+| btop, ffmpeg, fortune, git, gnupg, libpq, mysql-client, nginx | brave-browser, discord, font-jetbrains-mono, font-jetbrains-mono-nerd-font, kitty, spotify, virtualbox, visual-studio-code, vlc, zoom |
 
 > `libpq` and `mysql-client` are keg-only (client tools, no server), so `config.fish` adds their `bin` directories to `PATH`. On Linux the postgres server is installed too; on macOS run it in Docker.
 
@@ -221,10 +221,10 @@ brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpi
 
 | Source | Packages |
 |--------|----------|
-| apt | brave-browser, vlc, virtualbox, postgresql, nginx, gparted, gpick, font-manager, fonts-jetbrains-mono, autoconf, bison, build-essential, ca-certificates, gnupg, gnome-tweaks, lsb-release, mdadm, ncurses, fortune-mod |
+| apt | docker.io, brave-browser, vlc, virtualbox, postgresql, nginx, gparted, gpick, font-manager, fonts-jetbrains-mono, autoconf, bison, build-essential, ca-certificates, gnupg, gnome-tweaks, lsb-release, mdadm, ncurses, fortune-mod |
 | snap | discord, spotify |
 | flatpak | flatpak |
-| custom | kitty (upstream installer), White Sur icon theme (git) |
+| custom | kitty (upstream installer), JetBrainsMono Nerd Font (GitHub release), White Sur icon theme (git) |
 
 > The GitHub CLI (`gh`) is installed through mise, not a system package manager, so it is the same version on every platform.
 
@@ -377,7 +377,7 @@ Files:
 |------|-------------|
 | `SethensSuperCode.ttf` | Custom Nerd Font-style font with icon glyphs (`U+F000-U+F1B2`) |
 
-Installed to `~/.local/share/fonts/` (CachyOS/Ubuntu) or `~/Library/Fonts/` (macOS), and used by Kitty, Starship, and Neovim for symbols. The font is [nonicons](https://github.com/ya2s/nonicons) (MIT, (c) ya2s); `kitty/kitty.conf` maps `f000-f1b2` to it with `JetBrainsMono Nerd Font Mono` in the fallback chain, so it answers for that range and nothing else.
+Installed to `~/.local/share/fonts/` (CachyOS), `~/.fonts/` (Ubuntu) or `~/Library/Fonts/` (macOS), and used by Kitty, Starship, and Neovim for symbols. The font is [nonicons](https://github.com/ya2s/nonicons) (MIT, (c) ya2s); `kitty/kitty.conf` maps `f000-f1b2` to it with `JetBrainsMono Nerd Font Mono` in the fallback chain, so it answers for that range and nothing else.
 
 ## Symlink Map
 
@@ -447,16 +447,16 @@ Set in `run.fish` during setup: `SYSTEM_OS`, `DOTFILES_DIRECTORY`, `DOTFILES_OS_
 ### Run individual phases
 
 ```bash
-fish -c "source run.fish; run-darwin-pre"    # or run-cachyos-pre / run-ubuntu-pre
-fish -c "source run.fish; run-darwin-main"   # or run-cachyos-main / run-ubuntu-main
-fish -c "source run.fish; run-common-post"
+fish run.fish run-darwin-pre    # or run-cachyos-pre / run-ubuntu-pre
+fish run.fish run-darwin-main   # or run-cachyos-main / run-ubuntu-main
+fish run.fish run-common-post
 ```
 
 ### Run a specific function
 
 ```bash
 fish run.fish --launcher                     # pick from the menu
-fish -c "source run.fish; install-kitty"     # or call directly
+fish run.fish install-kitty                   # or call directly
 ```
 
 ### Update or reboot

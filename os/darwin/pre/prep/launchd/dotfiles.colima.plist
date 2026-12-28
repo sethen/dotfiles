@@ -13,7 +13,7 @@
     <array>
         <string>/bin/sh</string>
         <string>-c</string>
-        <string>PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:$PATH"; exec colima start --foreground --activate &gt;&gt;"$HOME/Library/Logs/colima.log" 2&gt;&amp;1</string>
+        <string>PATH="$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:$PATH"; exec colima start --foreground --activate &gt;&gt;"$HOME/Library/Logs/colima.log" 2&gt;&amp;1</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
