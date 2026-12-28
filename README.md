@@ -203,7 +203,9 @@ Cross-platform apps appear in more than one table on purpose: each OS installs t
 
 > The MySQL client is `mariadb-clients` rather than a mise tool. mise installs MySQL's official glibc2.28 tarball, which links against `libncurses.so.6`; Arch ships only the wide-char `libncursesw.so.6`, so that binary cannot start at all. Ubuntu gets `mariadb-client` for the same reason of consistency, even though the tarball does work there.
 
-brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpick, font-manager, mdadm, openssh, fortune-mod, spotify-launcher, discord, ttf-jetbrains-mono
+brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpick, font-manager, mdadm, openssh, fortune-mod, spotify-launcher, discord, ttf-jetbrains-mono, cups, cups-filters, system-config-printer
+
+> Printing uses CUPS with no vendor driver. `run-cachyos-main` installs `cups`, `cups-filters` and `system-config-printer` and enables `cups.service`; network printers that support IPP Everywhere / AirPrint are then added from `system-config-printer` or `lpadmin -m everywhere`.
 
 > `virtualbox` is queued with `virtualbox-host-dkms`, because the `linux-cachyos` kernel needs DKMS-built modules. `run-cachyos-pre` also installs `yay` from the CachyOS repo, plus `docker` and `docker-buildx`.
 

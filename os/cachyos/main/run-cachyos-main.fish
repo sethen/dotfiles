@@ -6,6 +6,7 @@ function run-cachyos-main
     # install
     #-> pacman
     install-brave
+    install-cups
     install-discord
     install-ffmpeg
     install-font-manager
@@ -27,4 +28,6 @@ function run-cachyos-main
     # prep
     #-> permissions
     add-user-to-vboxusers-group
+    #-> services
+    enable-cups-service
 end
