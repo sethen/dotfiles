@@ -148,6 +148,7 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 |------|-------------|
 | docker-cli | Docker CLI |
 | docker-compose | Docker Compose |
+| doppler | Secrets CLI, needs `doppler login` once |
 | kubectl | Kubernetes CLI |
 | terraform | Infrastructure as code |
 
@@ -158,6 +159,7 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 | fd | Fast file finder |
 | fzf | Fuzzy finder |
 | ripgrep | Fast line-oriented search |
+| mkcert | Locally trusted HTTPS certificates |
 | jq | JSON processor (required by `herdr-start`, `herdr-project` and the other `herdr-*` functions) |
 | gum | Pretty interactive shell scripts |
 | starship | Shell prompt |

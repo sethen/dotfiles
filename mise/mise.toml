@@ -7,6 +7,7 @@ colima = { version = "latest", os = ["macos"] }
 crush = "latest"
 docker-cli = "latest"
 docker-compose = "latest"
+doppler = "latest"
 "aqua:docker/buildx" = "latest"
 dotnet = "latest"
 erlang = "latest"
@@ -22,6 +23,7 @@ kubectl = "latest"
 lazydocker = "latest"
 lazygit = "latest"
 lazyssh = "latest"
+mkcert = "latest"
 lima = { version = "latest", os = ["macos"] }
 neovim = "latest"
 node = "lts"
@@ -39,6 +41,7 @@ ollama = "latest"
 claude = "latest"
 opencode = "latest"
 codex = "latest"
+"github:Genymobile/scrcpy" = "latest"
 
 [settings.ruby]
 compile = false
