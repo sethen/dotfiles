@@ -1,0 +1,8 @@
+{
+  "label": "dotfiles-shell",
+  "path": "dotfiles",
+  "parent": "dotfiles",
+  "tabs": [
+    { "label": "shell" }
+  ]
+}

@@ -23,6 +23,7 @@ herdr/projects/*
 !herdr/projects/dotfiles.json
 !herdr/projects/dotfiles-lazygit.json
 !herdr/projects/dotfiles-nvim.json
+!herdr/projects/dotfiles-shell.json
 !herdr/projects/gem.json
 !herdr/projects/gem-nvim.json
 
