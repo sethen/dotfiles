@@ -6,7 +6,6 @@ function run-ubuntu-main
     # install
     #-> apt
     install-autoconf
-    install-brave-browser
     install-font-manager
     install-fonts-jetbrains-mono
     install-fortune-mod
@@ -29,6 +28,7 @@ function run-ubuntu-main
     clone-white-sur-icon-theme-repo
     #-> snap
     install-discord
+    install-firefox
     install-spotify
 
     set-gnome-preferences

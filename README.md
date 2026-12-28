@@ -193,7 +193,7 @@ Cross-platform apps appear in more than one table on purpose: each OS installs t
 
 | CLI (`brew`) | GUI (`brew --cask`) |
 |--------------|---------------------|
-| btop, ffmpeg, fortune, git, gnupg, libpq, mysql-client, nginx | brave-browser, discord, font-jetbrains-mono, font-jetbrains-mono-nerd-font, kitty, spotify, virtualbox, visual-studio-code, vlc, zoom |
+| btop, ffmpeg, fortune, git, gnupg, libpq, mysql-client, nginx | discord, firefox, font-jetbrains-mono, font-jetbrains-mono-nerd-font, kitty, spotify, virtualbox, visual-studio-code, vlc, zoom |
 
 > `libpq` and `mysql-client` are keg-only (client tools, no server), so `config.fish` adds their `bin` directories to `PATH`. On Linux the postgres server is installed too; on macOS run it in Docker.
 
@@ -205,7 +205,7 @@ Cross-platform apps appear in more than one table on purpose: each OS installs t
 
 > The MySQL client is `mariadb-clients` rather than a mise tool. mise installs MySQL's official glibc2.28 tarball, which links against `libncurses.so.6`; Arch ships only the wide-char `libncursesw.so.6`, so that binary cannot start at all. Ubuntu gets `mariadb-client` for the same reason of consistency, even though the tarball does work there.
 
-brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpick, font-manager, mdadm, openssh, fortune-mod, spotify-launcher, discord, ttf-jetbrains-mono, cups, cups-filters, system-config-printer
+firefox, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpick, font-manager, mdadm, openssh, fortune-mod, spotify-launcher, discord, ttf-jetbrains-mono, cups, cups-filters, system-config-printer
 
 > Printing uses CUPS with no vendor driver. `run-cachyos-main` installs `cups`, `cups-filters` and `system-config-printer` and enables `cups.service`; network printers that support IPP Everywhere / AirPrint are then added from `system-config-printer` or `lpadmin -m everywhere`.
 
@@ -221,8 +221,8 @@ brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpi
 
 | Source | Packages |
 |--------|----------|
-| apt | docker.io, brave-browser, vlc, virtualbox, postgresql, nginx, gparted, gpick, font-manager, fonts-jetbrains-mono, autoconf, bison, build-essential, ca-certificates, gnupg, gnome-tweaks, lsb-release, mdadm, ncurses, fortune-mod |
-| snap | discord, spotify |
+| apt | docker.io, vlc, virtualbox, postgresql, nginx, gparted, gpick, font-manager, fonts-jetbrains-mono, autoconf, bison, build-essential, ca-certificates, gnupg, gnome-tweaks, lsb-release, mdadm, ncurses, fortune-mod |
+| snap | discord, firefox, spotify |
 | flatpak | flatpak |
 | custom | kitty (upstream installer), JetBrainsMono Nerd Font (GitHub release), White Sur icon theme (git) |
 

@@ -16,8 +16,8 @@ function run-darwin-main
     install-mysql-client
     install-nginx
     #-> brew cask
-    install-brave-browser
     install-discord
+    install-firefox
     install-font-jetbrains-mono
     install-font-jetbrains-mono-nerd-font
     install-kitty

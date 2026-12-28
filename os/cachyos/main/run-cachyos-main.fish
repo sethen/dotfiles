@@ -5,10 +5,10 @@ function run-cachyos-main
 
     # install
     #-> pacman
-    install-brave
     install-cups
     install-discord
     install-ffmpeg
+    install-firefox
     install-font-manager
     install-fortune-mod
     install-gparted
