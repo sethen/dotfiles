@@ -1,0 +1,10 @@
+{
+  "label": "gem",
+  "path": "gem",
+  "agent": "opencode",
+  "tabs": [
+    { "label": "nvim", "run": "nvim -c NvimTreeToggle" },
+    { "label": "stack", "run": "moon run stack:up; and moon run stack:logs" },
+    { "label": "docker", "run": "lazydocker" }
+  ]
+}

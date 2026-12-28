@@ -1,0 +1,9 @@
+{
+  "label": "main",
+  "path": ".",
+  "tabs": [
+    { "label": "shell" },
+    { "label": "yazi", "run": "yazi" },
+    { "label": "btop", "run": "btop" }
+  ]
+}

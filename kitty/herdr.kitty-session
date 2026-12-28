@@ -1,0 +1,7 @@
+# what every kitty window opens: herdr. kitty.conf points startup_session here.
+#
+# through a login fish, because kitty inherits the desktop session's environment,
+# where mise, and so herdr, is not on PATH until config.fish activates it. No exec:
+# herdr-start is a fish function, and the trailing `exec fish -l` is what keeps the
+# window open as a plain shell after detaching from herdr (ctrl+b q).
+launch fish -l -c "herdr-start; exec fish -l"

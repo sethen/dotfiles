@@ -158,7 +158,7 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 | fd | Fast file finder |
 | fzf | Fuzzy finder |
 | ripgrep | Fast line-oriented search |
-| jq | JSON processor (required by `herdr-start` and `create-agent-workspace`) |
+| jq | JSON processor (required by `herdr-start`, `herdr-project` and the other `herdr-*` functions) |
 | gum | Pretty interactive shell scripts |
 | starship | Shell prompt |
 | yazi | Terminal file manager |
@@ -211,7 +211,7 @@ brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpi
 
 > Kitty is a system package rather than a mise tool on purpose: it is a GUI application with an OpenGL renderer and a desktop entry, none of which mise's backends install. A real package also supplies the terminfo and the icon.
 >
-> On CachyOS it is not installed here at all: CachyOS ships kitty preinstalled as its default terminal. On macOS it comes from Homebrew. On Ubuntu it comes from upstream's installer into `~/.local/kitty.app` instead of apt, because the apt build lags behind the `goto_session` and `active_session_name` support the session config here depends on.
+> On CachyOS it is not installed here at all: CachyOS ships kitty preinstalled as its default terminal. On macOS it comes from Homebrew. On Ubuntu it comes from upstream's installer into `~/.local/kitty.app` instead of apt, because the apt build lags well behind upstream.
 
 **Ubuntu (apt / snap / flatpak)**
 
@@ -241,17 +241,16 @@ Minimal, fast prompt using the Catppuccin Mocha palette. Shows user, directory, 
 
 ### Kitty terminal
 
-The primary terminal. Kitty draws the windows and multiplexes panes, tabs and named sessions. It has no server behind the GUI, so sessions do not outlive the kitty process; run tmux inside a tab if you need that.
+The primary terminal, and only a terminal: it draws, herdr multiplexes (see [Herdr](#herdr)). Kitty stays for its rendering and for `symbol_map`, which pins each icon range to a font explicitly and is what keeps the nerd-font and nonicons glyphs right. Every kitty window opens straight into herdr through `startup_session`, and kitty's own tab bar only appears if a second kitty tab is opened by hand.
 
-Keybindings are Kitty's defaults. Everything this repo adds sits on `CTRL+SHIFT+ALT+*`, so no default is shadowed except `shift+insert`, which is deliberately the clipboard rather than the selection. `CTRL+SHIFT+SPACE` searches tabs by name, `CTRL+SHIFT+ALT+O` lists the sessions, `CTRL+SHIFT+ALT+1..4` jump to one directly. Run `kitty +list-keybinds` for the rest.
-
-Almost all of it is shared across every OS. Only `listen_on` and the window-decoration handling differ, and those live in one small per-platform file.
+Keybindings are Kitty's defaults, kept as a fallback for anything that should live outside herdr. The only default shadowed is `shift+insert`, which is deliberately the clipboard rather than the selection. `ctrl+tab`, `ctrl+shift+tab`, `ctrl+shift+1..9` and `ctrl+shift` with `j`, `k`, `up` or `down` are unmapped, because herdr uses them. Run `kitty +list-keybinds` for the rest.
 
 - `kitty/kitty.conf`: fonts, the pinned Catppuccin Mocha palette, chrome and keys. Ends with `include os-local.conf`.
-- `kitty/os/linux.conf`, `kitty/os/darwin.conf`: the per-platform handful. `symlink-kitty-config-files` links one of them to `~/.config/kitty/os-local.conf` based on `$SYSTEM_OS`, because Kitty has no conditional include. macOS has no `XDG_RUNTIME_DIR`, which is why the control socket path is not in the shared file. On Linux the socket is `${XDG_RUNTIME_DIR}/kitty-{kitty_pid}`.
-- `kitty/tab_bar.py`: `tab_bar_style custom`. Bar at the bottom, tabs centered, session name pinned right. The centering is done here rather than with `tab_bar_align center`: Kitty centers in `align_with_factor()`, which runs after every tab is drawn and shifts the line with `insert_characters()`, which would carry a right-pinned badge off the edge.
-- `kitty/sessions/*.kitty-session`: one per project. `dotfiles` gets `nvim`, `lazydocker`, an `opencode` agent with `lazygit` split in beside it, and a shell; `gem` adds a `stack` tab that brings the compose stack up and tails it; `main` holds what belongs to no project (`shell`, `herdr`, `yazi`, `btop`). Sessions deliberately do *not* open their own OS window; they share one, and `tab_bar_filter` (see above) hides the tabs of whichever session is not active, so switching swaps the tab bar in place. Paths use `$DEVELOPER_DIRECTORY`, which session files expand, so they work unchanged on any machine. Each command runs through a login `fish` so mise is on `PATH`, and uses `exec` so the program becomes the window's own process and names the tab; the two that must not (a fish function, and the multi-statement `stack` command) deliberately skip it. The agents are plain panes rather than herdr agents, so each is rooted in its own codebase; herdr is one global session with one shared agent list and no project in it, which is also why `herdr` is only in `main`. `kitty-restart` kills kitty so the sessions rebuild.
-- `kitty/tab-search.sh`: `CTRL+SHIFT+SPACE`. Kitty's own `select_tab` renders a numbered list through the hints kitten rather than a filter, so this pipes `kitty @ ls` through fzf and focuses the result. Searches every session, not just the current window.
+- `kitty/herdr.kitty-session`: what every window opens. Runs `herdr-start` through a login `fish` so mise is on `PATH`, then `exec fish -l`, so detaching from herdr (`ctrl+b q`) leaves a plain shell. Kitty ignores `startup_session` when given a command to run, so hyprland's `kitty fish -c nvim` is unaffected; `kitty --session=none` opens a plain shell.
+- `kitty/os/linux.conf`, `kitty/os/darwin.conf`: the per-platform handful, window decorations and macOS's option key. `symlink-kitty-config-files` links one of them to `~/.config/kitty/os-local.conf` based on `$SYSTEM_OS`, because Kitty has no conditional include.
+- `kitty/tab_bar.py`: `tab_bar_style custom`, for when kitty's bar does show. Bar at the bottom, tabs centered. The centering is done here rather than with `tab_bar_align center`: Kitty centers in `align_with_factor()`, which runs after every tab is drawn and shifts the line with `insert_characters()`, which would carry a right-pinned badge off the edge.
+
+`kitty-restart` kills kitty. herdr's server is not kitty's child, so the agents, servers and logs keep running and the next window reattaches.
 
 ### Yazi file manager
 
@@ -275,7 +274,7 @@ A full Lua configuration under `nvim/lua/sethen/` using `lazy.nvim`:
 - **Core** (`core/`): options, keymaps, LSP setup, autocommands, constants.
 - **Plugins** (`plugins/`): one file per plugin area.
 
-Highlights: catppuccin theme, lualine, nvim-tree, telescope (+ fzf-native), treesitter (pinned to `master`; `main` is an incompatible rewrite), blink-cmp completion, mason, gitsigns, oil, which-key, and todo-comments. The agents run as their own kitty tabs rather than as nvim plugins, so there is no copilot or opencode integration in here.
+Highlights: catppuccin theme, lualine, nvim-tree, telescope (+ fzf-native), treesitter (pinned to `master`; `main` is an incompatible rewrite), blink-cmp completion, mason, gitsigns, oil, which-key, and todo-comments. The agents run in herdr beside nvim rather than as nvim plugins, so there is no copilot or opencode integration in here.
 
 On first launch, Mason installs language servers including: bash-language-server, dockerfile-language-server, gopls, html/css, json-lsp, lua-lsp, pyright, ruby-lsp, rust-analyzer, sqlls, tailwindcss-language-server, typescript-language-server, and yaml-language-server.
 
@@ -293,17 +292,69 @@ AI coding assistant config in `opencode/`:
 
 ### Herdr
 
-Agent multiplexer config in `herdr/`:
+The multiplexer, set up to work like [Rex](https://flaviocopes.com/rex/) (whose desktop app is macOS-only for now): one persistent server that every kitty window attaches to, a clickable sidebar of projects and agents, and agents that come back into their conversations after a restart or a reboot.
 
-| Setting | Value |
-|---------|-------|
-| Theme | catppuccin-mocha |
-| Shell | fish |
-| Prefix | ctrl+b |
-| Sidebar | agent state, workspace, tab |
-| Notifications | system toast |
+```
++-----------------+-----------------------------------------------+
+| projects        | agents | stack | server | logs | ...          |
+|  ● dotfiles     +-----------------------------------------------+
+|    my-app       | agent (claude / opencode)                     |
+|    my-api       |                                               |
+|-----------------|                                               |
+| inbox           |                                               |
+|  ◆ blocked ...  |                                               |
+|  ✓ done ...     |                                               |
++-----------------+-----------------------------------------------+
+```
 
-`herdr/config.toml` is symlinked into `~/.config/herdr/`. Herdr runs AI coding agents (Claude Code, OpenCode, etc.) in persistent panes with state tracking. The `claude` and `opencode` integrations are installed automatically by `install-herdr-integrations` during setup. They are what report agent state back to herdr; without them the sidebar state columns stay empty and `herdr agent wait --status idle` never resolves. The claude integration writes a hook to `~/.claude/hooks/` and registers a `SessionStart` entry in `~/.claude/settings.json`. Check with `herdr integration status`. See [herdr.dev](https://herdr.dev).
+- **Left**, herdr's sidebar: every project with its branch and git status, and under it the agents. The agent list is ordered by herdr-radar, grouped by project with the latest activity first. For an inbox instead, with blocked and finished agents first, turn that order off (radar's `bin/agent-view.js --off`) and `agent_panel_sort = "priority"` takes over. Each row shows the project, the tab and the conversation's topic. Click any of it.
+- **Right**, the project's workspace. One tab per job: `agents` (the agent alone, full size; Claude Code's `/diff` opens its own diff panel in fullscreen mode), then whatever the project declares, such as `lazygit` and `lazydocker`. Servers and logs are tiled together in a `servers` tab. `btop` has its own workspace, grouped under `computer-health`, since it covers the whole machine.
+
+Keys (prefix is `ctrl+b`; herdr's defaults otherwise, see `prefix+?`):
+
+| Key | Does |
+|-----|------|
+| `ctrl+shift+j` / `ctrl+shift+k` (or the arrows, or `alt` with the arrows) | next / previous project in the sidebar |
+| `ctrl+shift+1..9` | jump to project N |
+| `ctrl+tab` / `ctrl+shift+tab` | next / previous tab in this project |
+| `prefix+f` | open or jump to a project, fuzzy-filtered (`herdr-project-pick`) |
+| `prefix+a` | another agent in this project, in its own tab: new, continue the last conversation, or pick an earlier one (`herdr-agent-pick`) |
+| `prefix+i` / `prefix+shift+i` | next / previous agent in the list |
+| `prefix+;` | back to the last pane |
+| `prefix+z` | zoom the focused pane |
+| `prefix+shift+g` | new git worktree, as its own workspace, for a parallel agent on its own branch |
+| `prefix+q` | detach; everything keeps running |
+
+**Projects** are `herdr/projects/<name>.json`, opened by `herdr-project <name>` or the picker:
+
+```json
+{
+  "label": "my-app",
+  "path": "my-app",
+  "agent": "claude",
+  "tabs": [
+    { "label": "server", "stage": "pnpm dev" },
+    { "label": "logs", "stage": "pnpm logs" },
+    { "label": "nvim", "run": "nvim -c NvimTreeToggle" }
+  ]
+}
+```
+
+`path` is relative to `$DEVELOPER_DIRECTORY` unless absolute or under `~`. `agent` is any `herdr agent` kind; leave it out for a workspace with no agent (`main`). In a tab, `run` runs a command and `stage` types one without pressing enter, for servers you start when you mean to. `panes` in place of either tiles up to four in one tab, two by two, which is how a `servers` tab keeps every server and log on screen at once. All of it goes through the pane's fish, so a stopped command leaves a prompt in the project rather than closing the tab. A git repo under `$DEVELOPER_DIRECTORY` with no file still opens from the picker, as an agent (`$HERDR_DEFAULT_AGENT`, default `claude`) and nothing else. The repo is public, so `projects/` is allow-listed in `.gitignore`: `main`, `dotfiles` and `gem` are committed; work projects stay local.
+
+**Groups.** The sidebar is styled by [herdr-radar](https://github.com/hhdebb/herdr-radar), a herdr plugin: agents sit indented under their project, git worktrees nest under their repo, and the busiest project comes first. `install-herdr-radar` installs it and points it at `herdr/radar-hook.js`, once per machine; without both, the spaces have no names. It writes the marked `herdr-radar` blocks in `kitty/kitty.conf`, so leave those alone, and it installs an icon font. The tab bar and the `[ui.sidebar.*]` tables in `herdr/config.toml` are radar's too, but moved out of its blocks so that it does not overwrite them: each space has one icon before its name instead of a second line: a stack at the top level, and below that its agent's icon, or a terminal without one. A project goes under another one with `"parent": "<name>"` in its file, one level deep; a worktree opened with `prefix+shift+g` nests under its repo by itself, but herdr draws that line and it does not join up with the others. Nesting is only how the list is drawn, so closing the parent leaves the rest open. Both come from `herdr/radar-hook.js`. After a radar update, compare the tables with the ones it ships. To remove it, run `herdr plugin action invoke hhdebb.herdr-radar.unconfigure` and `hhdebb.herdr-radar.uninstall-font`, then `herdr plugin uninstall hhdebb.herdr-radar`.
+
+**Watchers.** A tab can hold a live Claude agent that checks something on a timer: its `run` starts `claude` with a `/loop 1m ...` prompt that points at an instructions file, and a settings file that limits which tools it has. It keeps checking until you close it, and you can ask it questions in the tab. Keep both files in `herdr/projects/watch/`, which git ignores.
+
+**Persistence.** herdr saves the layout continuously. After a server restart or a reboot every workspace, tab and pane comes back with its labels, and `[session] resume_agents_on_restore` types `claude --resume <id>` / `opencode --session <id>` into each agent pane, so conversations pick up where they stopped. Nothing else that was running comes back by itself; `herdr-start` (and opening a project) re-runs each restored tab's `run`/`stage`. That happens once per server lifetime, tracked with a workspace metadata token that herdr deliberately does not persist, so a server you stopped on purpose stays stopped. `herdr-start` never prunes or recreates workspaces; the old one did, which is what multiplied the agent tabs and threw the restored conversations away.
+
+Files:
+
+- `herdr/config.toml`: theme, sidebar rows, the keys above, session resume.
+- `herdr/projects/*.json`: the projects.
+- `fish/functions/herdr-*.fish`: `herdr-start` (what kitty runs), `herdr-project`, `herdr-project-pick`, `herdr-agent-pick`, and the helpers they share (`herdr-project-spec`, `herdr-agent-layout`, `herdr-agent-start`, `herdr-agent-name`, `herdr-focused-pane`, `herdr-workspace-id`, `herdr-projects-directory`).
+
+`herdr/config.toml` and `herdr/projects/` are symlinked into `~/.config/herdr/`. Validate the config with `herdr config check` and apply it with `herdr server reload-config`. The `claude` and `opencode` integrations are installed automatically by `install-herdr-integrations` during setup. They are what report agent state and conversation ids back to herdr; without them the inbox stays empty and nothing resumes. The claude integration writes a hook to `~/.claude/hooks/` and registers a `SessionStart` entry in `~/.claude/settings.json`. Check with `herdr integration status`. See [herdr.dev](https://herdr.dev).
 
 ### Fonts
 
@@ -325,8 +376,7 @@ Config lives in this repo and is symlinked into place, so edits here are live ev
 | `starship/starship.toml` | `~/.config/starship.toml` | all |
 | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` | all |
 | `kitty/tab_bar.py` | `~/.config/kitty/tab_bar.py` | all |
-| `kitty/tab-search.sh` | `~/.config/kitty/tab-search.sh` | all |
-| `kitty/sessions/` | `~/.config/kitty/sessions/` | all |
+| `kitty/herdr.kitty-session` | `~/.config/kitty/herdr.kitty-session` | all |
 | `kitty/os/{linux,darwin}.conf` | `~/.config/kitty/os-local.conf` | all |
 | `yazi/` | `~/.config/yazi/` | all |
 | `btop/` | `~/.config/btop/` (per file) | all |
@@ -335,6 +385,7 @@ Config lives in this repo and is symlinked into place, so edits here are live ev
 | `opencode/cli.json` | `~/.config/opencode/cli.json` | all |
 | `opencode/themes/` | `~/.config/opencode/themes/` | all |
 | `herdr/config.toml` | `~/.config/herdr/config.toml` | all |
+| `herdr/projects/` | `~/.config/herdr/projects/` | all |
 | `mise/mise.toml` | `~/.config/mise/mise.toml` | all |
 | `mise/.default-gems` | `~/.default-gems` | all |
 | `.gitconfig` | `~/.gitconfig` | all |
@@ -466,16 +517,15 @@ dotfiles/
 │   ├── cli.json                # Opencode terminal client config (theme, plugins)
 │   └── themes/                 # Opencode themes
 ├── herdr/
-│   └── config.toml             # Herdr agent multiplexer config
+│   ├── config.toml             # Herdr: sidebar, inbox, keys, session resume
+│   └── projects/               # one JSON layout per project (work ones gitignored)
 ├── starship/
 │   └── starship.toml           # Prompt configuration
 ├── kitty/
 │   ├── kitty.conf              # Shared terminal config
 │   ├── os/                     # linux.conf, darwin.conf (one is os-local.conf)
-│   ├── tab_bar.py              # Custom status bar
-│   ├── tab-search.sh           # fzf tab picker
-│   ├── sessions/               # main, dotfiles, gem (work sessions are gitignored)
-│   └── local/                  # gitignored: machine-local overrides
+│   ├── herdr.kitty-session     # startup_session: every window opens herdr
+│   └── tab_bar.py              # Custom status bar, shown with 2+ kitty tabs
 ├── yazi/
 │   ├── yazi.toml               # Manager settings
 │   ├── theme.toml              # Flavor selection + icon table

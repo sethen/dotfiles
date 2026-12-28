@@ -83,6 +83,7 @@ function run-common-pre
     symlink-docker-buildx-plugin
     #-> herdr
     install-herdr-integrations
+    install-herdr-radar
     #-> go
 
     # github

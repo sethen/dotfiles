@@ -11,7 +11,8 @@ This repository contains personal dotfiles for setting up a development environm
 - **`nvim/`** - Neovim configuration using Lua with lazy.nvim plugin management
 - **`mise/`** - Development tool version management configuration
 - **`starship/`** - Shell prompt customization
-- **`kitty/`** - Terminal emulator configuration; also covers panes, tabs and named sessions
+- **`kitty/`** - Terminal emulator configuration. kitty only draws; every window opens into herdr
+- **`herdr/`** - The multiplexer: `config.toml` (sidebar, inbox, keys, session resume) and `projects/*.json`, the per-project layouts `herdr-project` builds
 - **`yazi/`** - Terminal file manager configuration
 - **`hypr/`** - Hyprland (Wayland compositor) overrides, in Lua (CachyOS); currently only the monitor config
 - **`opencode/`** - opencode AI assistant configuration and themes

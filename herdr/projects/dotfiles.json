@@ -1,0 +1,10 @@
+{
+  "label": "dotfiles",
+  "path": "dotfiles",
+  "agent": "opencode",
+  "tabs": [
+    { "label": "shell" },
+    { "label": "lazygit", "run": "lazygit" },
+    { "label": "lazydocker", "run": "lazydocker" }
+  ]
+}

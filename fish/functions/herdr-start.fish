@@ -1,43 +1,87 @@
 #!/usr/bin/env fish
 
+# start herdr's server if it is not running, put back what a restart lost, and
+# attach. kitty runs this in its first window (see kitty/herdr.kitty-session).
+#
+# herdr keeps its own state now: a restart or a reboot brings back every
+# workspace, tab and pane, and resumes claude and opencode into the conversation
+# they were in. So unlike the older version of this function, nothing here prunes
+# or recreates workspaces; that is what used to multiply the agent tabs and throw
+# the restored conversations away.
 function herdr-start
-    # setsid, and only when no server answers. as a plain background job the server
-    # shared the pane's process group, so closing the tab - or restarting kitty,
-    # which kills every window with it - killed the server and took both agents
-    # down with it. the next herdr-start then found no agents and recreated
-    # them, which is why claude and opencode came back as new tabs every time.
-    if not herdr agent list >/dev/null 2>&1
-        setsid herdr server >/dev/null 2>&1 &
+    # one window at a time: two opened together would each set the same workspaces up,
+    # and type every staged command twice. mkdir, because it either makes the
+    # directory or fails, and macOS has no flock. A lock this old was left behind by a
+    # window that was closed half way.
+    set -l lock (string trim -r -c / -- (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp))/herdr-start-(id -u).lock
+    set -l locked
 
-        sleep 1
-    end
+    for attempt in (seq 1 60)
+        if mkdir $lock 2>/dev/null
+            set locked yes
 
-    set -l agents (herdr agent list 2>/dev/null | jq -r '.result.agents[]?.agent // empty' 2>/dev/null)
-    set -l running (count $agents)
-
-    # Prune before creating, and on a cold start prune everything. herdr restores the
-    # previous session's workspaces from disk, but not the agents that were running
-    # in them, so on a cold start every restored workspace is an empty shell - the
-    # claude and opencode ones included. The old prune excluded those two labels and
-    # ran after creation, so each start left the stale pair in place and added a live
-    # pair beside it, which is how the agent tabs multiplied.
-    #
-    # Only on a cold start: mid-session, $agents is non-empty and workspaces opened
-    # by hand must survive a single agent being restarted.
-    if test $running -eq 0
-        for ws in (herdr workspace list | jq -r '.result.workspaces[].workspace_id')
-            herdr workspace close $ws >/dev/null 2>&1
+            break
         end
+
+        set -l age (path mtime --relative $lock 2>/dev/null)
+        test -n "$age"; and test $age -gt 120; and rmdir $lock 2>/dev/null
+
+        sleep 0.25
     end
 
-    # Check each agent individually. The previous all-or-nothing guard meant that
-    # if one agent survived and the other died, the surviving one suppressed the
-    # restart of the dead one and its pane was left sitting at a bare shell.
-    for agent in claude opencode
-        if not contains -- $agent $agents
-            create-agent-workspace $agent $agent
-        end
+    # without the lock another window is still at it, so just attach to what there is
+    if test -n "$locked"
+        _herdr-start-setup
+        set -l ready $status
+
+        rmdir $lock
+
+        test $ready -eq 0; or return 1
     end
 
+    # the sidebar's grouping and indenting come from the herdr-radar plugin
     herdr
+end
+
+function _herdr-start-setup
+    if not herdr workspace list >/dev/null 2>&1
+        # out of kitty's reach, so closing kitty leaves the server, and every agent in
+        # it, running. macOS has no setsid.
+        if type -q setsid
+            setsid herdr server >/dev/null 2>&1 &
+        else
+            nohup herdr server >/dev/null 2>&1 &
+            disown
+        end
+
+        for attempt in (seq 1 40)
+            herdr workspace list >/dev/null 2>&1; and break
+
+            sleep 0.25
+        end
+    end
+
+    set -l workspaces (herdr workspace list 2>/dev/null)
+    or begin
+        error-message "herdr-start: the server did not start; see ~/.config/herdr/herdr-server.log"
+
+        return 1
+    end
+
+    set -l open (printf '%s' $workspaces | jq -r '.result.workspaces[].label')
+
+    if test (count $open) -eq 0
+        # first run, or every workspace was closed: start from main
+        herdr-project main
+    else
+        # restored workspaces get their servers and logs back. Only
+        # the ones with a project file: anything else was opened by hand.
+        for label in $open
+            set -l project (herdr-project-name $label)
+            and herdr-project --no-focus $project
+        end
+    end
+
+    # a project that did not open is no reason not to attach
+    return 0
 end

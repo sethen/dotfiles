@@ -10,16 +10,9 @@ function symlink-kitty-config-files
 
     make-symlink $DOTFILES_DIRECTORY/kitty/kitty.conf $HOME_CONFIG_DIRECTORY/kitty/kitty.conf
     make-symlink $DOTFILES_DIRECTORY/kitty/tab_bar.py $HOME_CONFIG_DIRECTORY/kitty/tab_bar.py
-    make-symlink $DOTFILES_DIRECTORY/kitty/tab-search.sh $HOME_CONFIG_DIRECTORY/kitty/tab-search.sh
-    make-symlink $DOTFILES_DIRECTORY/kitty/session-search.sh $HOME_CONFIG_DIRECTORY/kitty/session-search.sh
-    make-symlink $DOTFILES_DIRECTORY/kitty/sessions $HOME_CONFIG_DIRECTORY/kitty/sessions
 
-    # machine-local overrides, gitignored because this repo is public. Absent on
-    # a fresh clone, and that is fine: kitty.conf reaches it with globinclude,
-    # which matches nothing when the directory is not there.
-    if test -d $DOTFILES_DIRECTORY/kitty/local
-        make-symlink $DOTFILES_DIRECTORY/kitty/local $HOME_CONFIG_DIRECTORY/kitty/local
-    end
+    # what every window opens: herdr. kitty.conf names it as startup_session.
+    make-symlink $DOTFILES_DIRECTORY/kitty/herdr.kitty-session $HOME_CONFIG_DIRECTORY/kitty/herdr.kitty-session
 
     # kitty has no conditional include, so the platform picks the file and
     # kitty.conf includes it under a fixed name. One script for every OS rather
