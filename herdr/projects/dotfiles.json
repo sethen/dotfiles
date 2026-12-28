@@ -2,7 +2,5 @@
   "label": "dotfiles",
   "path": "dotfiles",
   "agent": "opencode",
-  "tabs": [
-    { "label": "shell" }
-  ]
+  "tabs": []
 }
