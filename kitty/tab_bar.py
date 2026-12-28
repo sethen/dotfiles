@@ -24,11 +24,13 @@ from kitty.fast_data_types import Screen
 from kitty.tab_bar import DrawData, ExtraData, TabBarData, as_rgb, draw_title
 
 # palette
+# >>> render-theme: edit theme/templates/kitty/tab_bar.py
 UI_BG      = 0x181825
 UI_DIM     = 0x6c7086
 UI_NORMAL  = 0x89b4fa
 UI_SCROLL  = 0xeba0ac
 UI_SESSION = 0x94e2d5
+# <<< render-theme
 
 # lower-left triangle, fading a badge into the bar, and its mirror for the other end
 SEPARATOR_RIGHT = ""
@@ -142,7 +144,7 @@ def draw_tab(
     screen.draw(" ")
     draw_title(draw_data, screen, tab, index, max_tab_length - 2)
 
-    # stack is kitty's zoom: ctrl+shift+z in kitty.conf toggles into it, and it is
+    # stack is kitty's zoom: the layout where one window fills the tab,
     # which is what this glyph marks.
     screen.draw(ZOOM_INDICATOR if tab.layout_name == "stack" else " ")
     screen.cursor.bold = False

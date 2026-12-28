@@ -10,7 +10,9 @@ hl.config({
         -- omarchy's catppuccin border: the theme accent (mocha blue) on the
         -- focused window, translucent gray on the rest
         col = {
+            -- >>> render-theme: edit theme/templates/hypr/decorations.lua
             active_border = "rgb(89b4fa)",
+            -- <<< render-theme
             inactive_border = "rgba(595959aa)",
         },
     },

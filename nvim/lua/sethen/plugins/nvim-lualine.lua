@@ -132,7 +132,7 @@ return {
                {
                   'branch',
                   color = {
-                     fg = '#CDD6F4'
+                     fg = require('catppuccin.palettes').get_palette('mocha').text
                   },
                   cond = is_any_ignored_file_type,
                   icon = {

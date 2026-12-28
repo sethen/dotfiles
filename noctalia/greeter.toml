@@ -1,5 +1,5 @@
 # noctalia-greeter's login screen: a wallpaper and the password box. copied to
-# /var/lib/noctalia-greeter/greeter.toml by symlink-noctalia-config-files, since
+# /var/lib/noctalia-greeter/greeter.toml by copy-noctalia-greeter-config, since
 # the greeter user cannot read anything under the home directory to follow a
 # symlink
 
@@ -24,6 +24,7 @@ scheme_selector_position = "hidden"
 
 # catppuccin mocha blue, the palette noctalia uses on the desktop
 [appearance.palette]
+# >>> render-theme: edit theme/templates/noctalia/greeter.toml
 primary = "#89b4fa"
 on_primary = "#1e1e2e"
 secondary = "#b4befe"
@@ -40,6 +41,7 @@ outline = "#6c7086"
 shadow = "#11111b"
 hover = "#45475a"
 on_hover = "#cdd6f4"
+# <<< render-theme
 
 [appearance.wallpaper]
 path = "/var/lib/noctalia-greeter/wallpaper.jpg"

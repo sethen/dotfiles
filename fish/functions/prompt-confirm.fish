@@ -16,8 +16,8 @@ function prompt-confirm
 
     # catppuccin mocha: blue question, blue selected button on base, muted unselected
     gum confirm $argv[1] \
-        --prompt.foreground "#89b4fa" \
-        --selected.background "#89b4fa" \
-        --selected.foreground "#1e1e2e" \
-        --unselected.foreground "#6c7086"
+        --prompt.foreground (theme-color blue) \
+        --selected.background (theme-color blue) \
+        --selected.foreground (theme-color base) \
+        --unselected.foreground (theme-color overlay0)
 end

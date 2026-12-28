@@ -24,10 +24,10 @@ function prompt-value
     while true
         set value (gum input \
             --prompt "  " \
-            --prompt.foreground "#89b4fa" \
-            --cursor.foreground "#89b4fa" \
-            --header.foreground "#89b4fa" \
-            --placeholder.foreground "#6c7086" \
+            --prompt.foreground (theme-color blue) \
+            --cursor.foreground (theme-color blue) \
+            --header.foreground (theme-color blue) \
+            --placeholder.foreground (theme-color overlay0) \
             --header $header \
             --value "$default_value" \
             --placeholder "$placeholder")

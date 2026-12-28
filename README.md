@@ -230,6 +230,17 @@ brave, vlc, virtualbox, postgresql, mariadb-clients, nginx, ffmpeg, gparted, gpi
 
 ## Configuration Tour
 
+### Colors
+
+`theme/colors.toml` holds every shared color: the 26 Catppuccin Mocha colors, plus the six bright ones only a terminal uses. To change one, edit it there and run `render-theme`.
+
+- **Read directly:** fish, with `theme-color <name>` (the `gum` prompts and the `fzf` pickers use it), and Neovim, through `color_overrides` in `plugins/catppuccin.lua`, so `get_palette('mocha')` returns the shared values.
+- **Written by `render-theme`:** kitty, starship, btop, yazi, opencode, herdr's sidebar background, the hyprland border and the login screen. None of them can read a shared file, so each has a template under `theme/templates/`, at the same path as the file it fills in. `{{blue}}` becomes `#89b4fa` and `{{blue.hex}}` becomes `89b4fa`.
+
+In kitty, starship, herdr, hyprland and the greeter only the block between the `>>> render-theme` and `<<< render-theme` marks is generated; edit the rest of the file as usual. The btop, yazi and opencode theme files are generated whole, yazi's icon table included, so edit their templates. `render-theme --check` reports anything out of date without writing it.
+
+The agent logo and status colors in `herdr/config.toml` are herdr-radar's, not part of this palette. The login screen is a copy, so it also needs `copy-noctalia-greeter-config`.
+
 ### Fish shell
 
 `config.fish` sets up the interactive shell:

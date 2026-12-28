@@ -7,6 +7,9 @@ return {
    config = function()
       require('catppuccin').setup({
          flavour = 'mocha',
+         -- from theme/colors.toml. get_palette('mocha') returns these too, which is
+         -- how every other plugin file here gets them
+         color_overrides = { mocha = require('sethen.core.colors') },
          custom_highlights = function(colors)
             return {
                NormalFloat = { bg = colors.mantle, fg = colors.text },

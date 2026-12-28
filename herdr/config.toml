@@ -14,7 +14,9 @@ name = "catppuccin"
 auto_switch = false
 [theme.custom]
 # kitty's tab_bar_background, so the sidebar reads as the same surface
+# >>> render-theme: edit theme/templates/herdr/config.toml
 sidebar_bg = "#181825"
+# <<< render-theme
 
 [terminal]
 default_shell = "fish"

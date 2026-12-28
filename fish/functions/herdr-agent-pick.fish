@@ -32,7 +32,7 @@ function herdr-agent-pick
         | fzf --delimiter='\t' --with-nth=3 \
               --prompt="agent in $label  " --pointer='▸' \
               --height=100% --layout=reverse --info=hidden \
-              --color='bg+:#313244,fg+:#cdd6f4,hl:#89b4fa,hl+:#89b4fa,prompt:#94e2d5,pointer:#f5c2e7,border:#45475a' \
+              --color=(fzf-theme) \
               --border=rounded
     )
     or return 0

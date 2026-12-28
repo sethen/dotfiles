@@ -8,6 +8,7 @@ This repository contains personal dotfiles for setting up a development environm
 - **`os/{darwin,cachyos,ubuntu}/`** - OS-specific installation and configuration scripts
 - **`os/common/`** - Cross-platform utilities and shared functionality
 - **`fish/functions/`** - Reusable Fish shell functions for messaging, filesystem helpers (`make-symlink`, `create-directory-if-not-exists`, `delete-if-exists`), and git status helpers
+- **`theme/`** - `colors.toml`, the one place shared colors are defined, and `templates/`, which `render-theme` fills in for tools that cannot read it. Never hard-code a palette color: use `theme-color` in fish, `get_palette('mocha')` in Neovim, or a template
 - **`nvim/`** - Neovim configuration using Lua with lazy.nvim plugin management
 - **`mise/`** - Development tool version management configuration
 - **`starship/`** - Shell prompt customization
