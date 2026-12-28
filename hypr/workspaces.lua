@@ -1,8 +1,9 @@
 -- Workspace rules wiki https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
 -- Add your workspace rules here. Increment the workspace number as you go. Do not have duplicate workspaces.
--- no default = true: it would make gaming the startup workspace on the
--- primary monitor and count as its first workspace for the m~N binds below
-hl.workspace_rule({ workspace = "name:gaming", monitor = PRIMARY_MONITOR })
+-- games go to the 4k 240hz panel, which is not the primary monitor.
+-- no default = true: it would make gaming the startup workspace on that monitor
+-- and count as its first workspace for the m~N binds below
+hl.workspace_rule({ workspace = "name:gaming", monitor = MONITOR2 })
 -- NUM_WPM workspaces pinned to each monitor, numbered on from
 -- the previous one: 1-5 on MONITOR1, 6-10 on MONITOR2
 for index, monitor in ipairs({ MONITOR1, MONITOR2 }) do
