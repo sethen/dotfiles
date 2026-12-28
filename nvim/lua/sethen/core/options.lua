@@ -24,5 +24,6 @@ opt.writebackup = false
 opt.termguicolors = true
 opt.mouse = 'a'
 opt.undofile = true
-opt.undodir = '/tmp/nvim-undo'
+-- not /tmp, which a reboot clears
+opt.undodir = vim.fn.stdpath('state') .. '/undo'
 opt.updatetime = 1000

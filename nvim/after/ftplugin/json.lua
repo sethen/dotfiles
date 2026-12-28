@@ -1,4 +1,4 @@
-local opt = vim.o
+local opt = vim.opt_local
 
 opt.expandtab = true
 opt.shiftwidth = 2

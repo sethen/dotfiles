@@ -289,9 +289,9 @@ A full Lua configuration under `nvim/lua/sethen/` using `lazy.nvim`:
 - **Core** (`core/`): options, keymaps, LSP setup, autocommands, constants.
 - **Plugins** (`plugins/`): one file per plugin area.
 
-Highlights: catppuccin theme, lualine, nvim-tree, telescope (+ fzf-native), treesitter (pinned to `master`; `main` is an incompatible rewrite), blink-cmp completion, mason, gitsigns, oil, which-key, and todo-comments. The agents run in herdr beside nvim rather than as nvim plugins, so there is no copilot or opencode integration in here.
+Highlights: catppuccin theme, lualine, nvim-tree, telescope (+ fzf-native), treesitter (on `main`, the rewrite, since `master` stops at Neovim 0.11), blink-cmp completion, mason, gitsigns, oil, which-key, and todo-comments. The agents run in herdr beside nvim rather than as nvim plugins, so there is no copilot or opencode integration in here.
 
-On first launch, Mason installs language servers including: bash-language-server, dockerfile-language-server, gopls, html/css, json-lsp, lua-lsp, pyright, ruby-lsp, rust-analyzer, sqlls, tailwindcss-language-server, typescript-language-server, and yaml-language-server.
+On first launch, Mason installs the language servers listed under `ensure_installed` in `plugins/nvim-lspconfig.lua`.
 
 ### Opencode
 

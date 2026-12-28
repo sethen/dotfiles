@@ -88,7 +88,7 @@ return {
 
          local _, devicons = pcall(require, 'nvim-web-devicons')
          local f_name, f_extension = vim.fn.expand('%:t'), vim.fn.expand('%:e')
-         local icon = devicons.get_icon(f_name, f_extension)
+         local icon = devicons.get_icon(f_name, f_extension, { default = true }) or ''
          local file_name = vim.fn.expand('%:t:~')
 
          return icon .. ' ' .. file_name

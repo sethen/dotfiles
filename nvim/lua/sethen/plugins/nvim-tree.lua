@@ -14,8 +14,8 @@ return {
 
          nvimtree_api.config.mappings.default_on_attach(bufnr)
 
-         vim.keymap.set('n', keymaps.right, nvimtree_api.node.open.edit, opts('Close'))
-         vim.keymap.set('n', keymaps.left, nvimtree_api.node.open.edit, opts('Open'))
+         vim.keymap.set('n', keymaps.right, nvimtree_api.node.open.edit, opts('Open'))
+         vim.keymap.set('n', keymaps.left, nvimtree_api.node.navigate.parent_close, opts('Close'))
       end
 
       nvimtree.setup({
