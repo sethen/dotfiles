@@ -470,6 +470,14 @@ fish run.fish --update    # update pass
 fish run.fish --reboot    # reboot when done
 ```
 
+### Check the repo
+
+```bash
+fish tests/check.fish
+```
+
+Parses every fish, Lua, JSON and TOML file, checks that the generated theme files are up to date, and tests the helpers that touch existing files, all in a temporary home directory. GitHub Actions runs it on Linux and macOS on every push.
+
 ## Customization
 
 ### Add a mise tool

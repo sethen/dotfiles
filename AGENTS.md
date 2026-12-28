@@ -22,6 +22,8 @@ This repository contains personal dotfiles for setting up a development environm
 
 ## Build/Test/Validation Commands
 
+Run `fish tests/check.fish` before committing. CI runs the same script on Linux and macOS.
+
 ### Fish Scripts
 ```bash
 # Test individual fish functions
