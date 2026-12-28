@@ -20,6 +20,7 @@ __pycache__/
 herdr/projects/*
 !herdr/projects/main.json
 !herdr/projects/dotfiles.json
+!herdr/projects/dotfiles-lazygit.json
 !herdr/projects/gem.json
 
 # what is left of the kitty sessions herdr replaced: work sessions and their

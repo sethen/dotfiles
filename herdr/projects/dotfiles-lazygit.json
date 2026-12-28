@@ -1,0 +1,8 @@
+{
+  "label": "dotfiles-lazygit",
+  "path": "dotfiles",
+  "parent": "dotfiles",
+  "tabs": [
+    { "label": "lazygit", "run": "lazygit" }
+  ]
+}

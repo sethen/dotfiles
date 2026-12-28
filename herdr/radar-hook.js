@@ -148,10 +148,15 @@ function arrange(spaces, parents) {
   for (const space of spaces) {
     if (nested.has(space)) continue;
 
-    rows.push({ space, branch: '' });
+    rows.push({ space, branch: '', name: space.label });
 
     (children.get(space) ?? []).forEach((child, index, all) => {
-      rows.push({ space: child, branch: `${INDENT}${index === all.length - 1 ? '└─' : '├─'} ` });
+      const branch = `${INDENT}${index === all.length - 1 ? '└─' : '├─'} `;
+      // labels have to be unique, so two projects can each have a <parent>-lazygit
+      const prefix = `${parents.get(child.label)}-`;
+      const name = child.label.startsWith(prefix) ? child.label.slice(prefix.length) : child.label;
+
+      rows.push({ space: child, branch, name });
     });
   }
 
@@ -169,13 +174,13 @@ async function sync() {
     await call('workspace.move_block', { workspace_ids: order });
   }
 
-  for (const { space, branch } of rows) {
-    const { workspace_id, label, tokens = {} } = space;
+  for (const { space, branch, name } of rows) {
+    const { workspace_id, tokens = {} } = space;
     const state = stateOf(tokens);
     const top = !branch && !space.worktree?.is_linked_worktree;
     const icon = top ? STACK : icons(tokens) || TERMINAL;
     const want = {};
-    for (const other of STATES) want[`row_${other}`] = other === state ? `${branch}${icon} ${label}` : null;
+    for (const other of STATES) want[`row_${other}`] = other === state ? `${branch}${icon} ${name}` : null;
 
     const changed = Object.entries(want).filter(([name, value]) => value !== (tokens[name] ?? null));
     if (changed.length === 0) continue;
