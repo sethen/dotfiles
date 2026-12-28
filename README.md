@@ -100,7 +100,7 @@ run.fish
 │   └── Authenticate with GitHub (ssh key check, else `gh auth login`)
 ├── Main Phase (os/common/main, os/<platform>/main)
 │   ├── Install OS packages (brew / pacman / apt / snap / flatpak)
-│   ├── Install typescript (via bun)
+│   ├── Install typescript and its language server (via bun)
 │   └── Clone repositories (dotfiles, wallpapers)
 └── Post Phase (os/common/post)
     └── Final configuration
@@ -183,7 +183,7 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 
 ### TypeScript (via bun)
 
-`typescript`, for the `tsc` command. The language servers come from Mason, inside Neovim.
+`typescript`, for the `tsc` command, and `typescript-language-server`, which Claude Code's `typescript-lsp` plugin needs on `PATH`. Every other language server comes from Mason, inside Neovim.
 
 ### Platform packages
 
