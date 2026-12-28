@@ -25,7 +25,7 @@ function herdr-project
         set -l files (herdr-projects-directory)/*.json
 
         echo "usage: herdr-project [--no-focus] <name>" >&2
-        echo "projects: "(path basename -E $files) >&2
+        echo "projects: "(path change-extension '' (path basename $files)) >&2
 
         return 1
     end

@@ -12,7 +12,7 @@ function herdr-project-name --argument label
     set -l files (herdr-projects-directory)/*.json
 
     for file in $files
-        set -l name (path basename -E $file)
+        set -l name (path change-extension '' (path basename $file))
 
         if test (jq -r --arg name $name '.label // $name' $file 2>/dev/null | string collect) = $label
             echo $name

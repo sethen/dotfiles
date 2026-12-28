@@ -13,7 +13,7 @@ function herdr-project-pick
     set -l rows
 
     for file in $files
-        set -l name (path basename -E $file)
+        set -l name (path change-extension '' (path basename $file))
         set -l label (jq -r --arg name $name '.label // $name' $file)
         set -l agent (jq -r '.agent // "-"' $file)
         set -l mark '  '
