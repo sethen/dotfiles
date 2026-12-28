@@ -1,0 +1,8 @@
+{
+  "label": "main-shell",
+  "path": ".",
+  "parent": "main",
+  "tabs": [
+    { "label": "shell" }
+  ]
+}

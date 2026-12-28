@@ -7,7 +7,8 @@
 //                  level, and below that the icon of the agent in it, or a
 //                  terminal when there is none. It has a branch in front when
 //                  its project has a "parent" (projects/<name>.json).
-//                  The space is also kept right below that parent. One piece,
+//                  The space is also kept right below that parent, with a
+//                  shell last. One piece,
 //                  because herdr puts a dot between cells, which would come
 //                  between the branch and the icon; one token per state, because
 //                  a cell has one colour.
@@ -119,6 +120,10 @@ function readParents() {
   return parents;
 }
 
+function isShell({ label }) {
+  return label === 'shell' || label.endsWith('-shell');
+}
+
 // Every space in the order it should have, each with its branch.
 function arrange(spaces, parents) {
   const byLabel = new Map(spaces.map((space) => [space.label, space]));
@@ -143,6 +148,11 @@ function arrange(spaces, parents) {
 
     children.set(anchor, [...(children.get(anchor) ?? []), space]);
     nested.add(space);
+  }
+
+  // the shell goes last in its group, whenever it was opened. The rest stay in order
+  for (const [anchor, group] of children) {
+    children.set(anchor, [...group.filter((space) => !isShell(space)), ...group.filter(isShell)]);
   }
 
   const rows = [];

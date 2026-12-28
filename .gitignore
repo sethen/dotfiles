@@ -20,12 +20,14 @@ __pycache__/
 herdr/projects/*
 !herdr/projects/main.json
 !herdr/projects/main-nvim.json
+!herdr/projects/main-shell.json
 !herdr/projects/dotfiles.json
 !herdr/projects/dotfiles-lazygit.json
 !herdr/projects/dotfiles-nvim.json
 !herdr/projects/dotfiles-shell.json
 !herdr/projects/gem.json
 !herdr/projects/gem-nvim.json
+!herdr/projects/gem-shell.json
 
 # what is left of the kitty sessions herdr replaced: work sessions and their
 # keybinds, never committed, and no longer read by kitty.conf

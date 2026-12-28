@@ -1,0 +1,8 @@
+{
+  "label": "gem-shell",
+  "path": "gem",
+  "parent": "gem",
+  "tabs": [
+    { "label": "shell" }
+  ]
+}
