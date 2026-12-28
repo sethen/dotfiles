@@ -50,7 +50,7 @@ function run-common-pre
     # bun reads its global root from BUN_INSTALL (set in run.fish), so its bin
     # goes on the path here, once make-bun-directory has created it. Without
     # this the `type -q` guards in run-common-main never see an install and
-    # every run reinstalls all of them
+    # every run reinstalls it
     fish_add_path -m $BUN_INSTALL/bin
     symlink-fish-config-file
     symlink-fish-functions-directory

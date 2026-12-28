@@ -100,7 +100,7 @@ run.fish
 │   └── Authenticate with GitHub (ssh key check, else `gh auth login`)
 ├── Main Phase (os/common/main, os/<platform>/main)
 │   ├── Install OS packages (brew / pacman / apt / snap / flatpak)
-│   ├── Install language servers (via bun)
+│   ├── Install typescript (via bun)
 │   └── Clone repositories (dotfiles, wallpapers)
 └── Post Phase (os/common/post)
     └── Final configuration
@@ -181,9 +181,9 @@ Note that `mise install` is not an upgrade: a tool that is already installed sat
 | opencode | AI coding assistant |
 | claude | Anthropic's official CLI for Claude (registry alias of `claude-code`; declare only one of the two) |
 
-### Language servers (via bun)
+### TypeScript (via bun)
 
-Installed during the main phase for editor LSP support: `bash-language-server`, `fish-lsp`, `typescript` + `typescript-language-server`, `vscode-langservers-extracted`, and `yaml-language-server`.
+`typescript`, for the `tsc` command. The language servers come from Mason, inside Neovim.
 
 ### Platform packages
 
