@@ -16,6 +16,8 @@ This repository contains personal dotfiles for setting up a development environm
 - **`herdr/`** - The multiplexer: `config.toml` (sidebar, inbox, keys, session resume) and `projects/*.json`, the per-project layouts `herdr-project` builds
 - **`yazi/`** - Terminal file manager configuration
 - **`hypr/`** - Hyprland (Wayland compositor) overrides, in Lua (CachyOS): monitors, workspaces, decorations, default apps and added keybinds
+- **`claude/`** - Claude Code settings shared between machines, merged into `~/.claude/settings.json` rather than linked
+- **`tests/`** - `check.fish`, the parse checks and helper tests CI runs
 - **`opencode/`** - opencode AI assistant configuration and themes
 
 ## Build/Test/Validation Commands

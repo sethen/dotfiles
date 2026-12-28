@@ -305,6 +305,10 @@ AI coding assistant config in `opencode/`:
 
 `opencode/opencode.json`, `opencode/cli.json` and `opencode/themes/` are symlinked into `~/.config/opencode/`. Since opencode 2, terminal client settings, the theme among them, live in `cli.json`; `theme` in `opencode.json` and the old `tui.json` are not read. opencode only migrates `tui.json` when `cli.json` is absent, and the herdr integration creates `cli.json` with its plugin first, so the theme has to be set here directly. `cli.json` therefore also carries the `./herdr-opencode` plugin entry. `catppuccin-mocha` uses Mocha for dark terminals and Latte for light ones. See [opencode.ai](https://opencode.ai).
 
+### Claude Code
+
+`claude/settings.json` holds the settings to share between machines: theme, plugins, voice and auto-compact. `merge-claude-settings` merges it into `~/.claude/settings.json` during setup. It is not a symlink because Claude and herdr write to that file too, including a hook with a machine-specific path. Where both set the same thing, the repo wins, so change shared settings there.
+
 ### Herdr
 
 The multiplexer, set up to work like [Rex](https://flaviocopes.com/rex/) (whose desktop app is macOS-only for now): one persistent server that every kitty window attaches to, a clickable sidebar of projects and agents, and agents that come back into their conversations after a restart or a reboot.

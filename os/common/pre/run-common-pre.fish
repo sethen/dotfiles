@@ -86,6 +86,9 @@ function run-common-pre
     enable-docker-service
     symlink-docker-compose-plugin
     symlink-docker-buildx-plugin
+    #-> claude
+    # after mise install, which brings jq
+    merge-claude-settings
     #-> herdr
     install-herdr-integrations
     install-herdr-radar
