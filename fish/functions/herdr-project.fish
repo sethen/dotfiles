@@ -14,7 +14,8 @@
 #
 # herdr restores workspaces, tabs, panes and their labels after a restart, and
 # resumes claude and opencode into their conversations, but nothing else that was
-# running. Opening a project that was restored puts its commands back.
+# running. Opening a project that was restored puts its commands back, and starts a
+# new agent if there was no conversation to resume.
 function herdr-project
     argparse n/no-focus h/help -- $argv
     or return 1
@@ -189,8 +190,15 @@ function _herdr-project-revive --argument ws spec
         _herdr-pane-at-shell $pane $deadline; and _herdr-project-apply $pane $command
     end
 
-    # the agent pane is left alone on purpose: herdr types the resume command
-    # into it itself, and doing it here as well would race that.
+    # herdr resumes the agent itself. This only steps in if that leaves none, and in
+    # the background, so that attaching does not wait for it
+    set -l agent (printf '%s' $spec | jq -r '.agent // empty')
+    set -l agent_pane (printf '%s' $panes | jq -r 'map(select(.label == "agent" and .tab == "agents"))[0].pane_id // empty')
+
+    if test -n "$agent"; and test -n "$agent_pane"
+        fish -c 'herdr-agent-revive $argv' $label $agent $agent_pane >/dev/null 2>&1 </dev/null &
+        disown
+    end
 
     _herdr-project-mark $ws $label
 end
