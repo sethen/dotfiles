@@ -1,0 +1,8 @@
+{
+  "label": "dotfiles-nvim",
+  "path": "dotfiles",
+  "parent": "dotfiles",
+  "tabs": [
+    { "label": "nvim", "run": "nvim -c NvimTreeToggle" }
+  ]
+}

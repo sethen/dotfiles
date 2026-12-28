@@ -3,7 +3,6 @@
   "path": "dotfiles",
   "agent": "opencode",
   "tabs": [
-    { "label": "shell" },
-    { "label": "lazydocker", "run": "lazydocker" }
+    { "label": "shell" }
   ]
 }

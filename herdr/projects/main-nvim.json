@@ -1,0 +1,8 @@
+{
+  "label": "main-nvim",
+  "path": ".",
+  "parent": "main",
+  "tabs": [
+    { "label": "nvim", "run": "nvim -c NvimTreeToggle" }
+  ]
+}
